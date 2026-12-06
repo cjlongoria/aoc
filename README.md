@@ -1,2 +1,2 @@
 ## Repo used for Advent of Code
-Each year is a different branch with nothing on the master branch.
+Solutions to [AOC](https://adventofcode.com)
