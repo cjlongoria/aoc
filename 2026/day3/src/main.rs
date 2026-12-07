@@ -95,7 +95,6 @@ fn solve2(data: &str) -> usize {
                         square.sort();
                         if squares.insert(square) {
                             square_count += 1;
-                            println!("norm - {:?}", square);
                         }
                     }
 
@@ -105,14 +104,6 @@ fn solve2(data: &str) -> usize {
                         if y == i {
                             continue;
                         }
-                        // i = 1
-                        // y = 2
-                        // rot_offset = -1
-                        // j = 4
-                        // bl = 3
-                        // x = 2
-                        // cx = 4
-                        // cy = 5
                         let rot_offset = i as isize - y as isize;
                         let bot_left_shift = j as isize + rot_offset;
                         let corner_x_shift = i as isize + x as isize - rot_offset;
@@ -122,7 +113,7 @@ fn solve2(data: &str) -> usize {
                             || (corner_x_shift < 0 || corner_x_shift > max_index as isize)
                             || (corner_y_shift < 0 || corner_y_shift > max_index as isize)
                         {
-                            break;
+                            continue;
                         }
 
                         if grid[y][j + x] == '#'
@@ -135,11 +126,9 @@ fn solve2(data: &str) -> usize {
                                 (i + x, bot_left_shift as usize),
                                 (corner_x_shift as usize, corner_y_shift as usize),
                             ];
-                            println!("found square - {:?}", square);
                             square.sort();
                             if squares.insert(square) {
                                 square_count += 1;
-                                println!("rot - {:?}", square);
                             }
                         }
                     }
@@ -147,7 +136,6 @@ fn solve2(data: &str) -> usize {
             }
         }
     }
-    println!("total - {:?}", squares);
     square_count
 }
 
@@ -164,7 +152,7 @@ mod tests {
 
     fn build_test_cases_p2<'a>() -> impl Iterator<Item = (&'a str, usize)> {
         let test_data: &str = include_str!("../data/test2");
-        let test_result: [usize; 6] = [1, 1, 1, 1, 6, 6];
+        let test_result: [usize; 8] = [1, 1, 1, 1, 6, 6, 5, 196];
 
         test_data.split("\n\n").zip(test_result)
     }
@@ -192,15 +180,14 @@ mod tests {
     }
 
     #[test]
-    fn random() {
-        let data = r".....
-..#..
-....#
-.#...
-...#.";
-            assert_eq!(solve2(data), 1, "Failed for test case: \n\n{data}\n");
-            
-       
-
+    fn random_bug() {
+        let data = r".......
+....#..
+......#
+...#...
+.....#.
+.......
+.......";
+        assert_eq!(solve2(data), 1, "Failed for test case: \n\n{data}\n");
     }
 }
